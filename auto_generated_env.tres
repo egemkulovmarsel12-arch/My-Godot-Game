@@ -1,0 +1,10 @@
+[gd_resource type="Environment" format=2]
+
+[resource]
+ambient_light = Color(0.5, 0.5, 0.5, 1.0)
+background_mode = 1 # BACKGROUND_SKY
+background_color = Color(0.2, 0.3, 0.5, 1.0)
+sky_horizon_color = Color(0.5, 0.5, 0.8, 1.0)
+sky_zenith_color = Color(0.1, 0.2, 0.4, 1.0)
+sun_azimuth = 0.5
+sun_altitude = 0.5

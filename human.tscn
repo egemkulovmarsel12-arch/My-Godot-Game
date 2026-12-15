@@ -1,0 +1,524 @@
+[gd_scene format=3 uid="uid://bhumanplayer001"]
+
+[ext_resource type="Script" path="res://human.gd" id="1_human"]
+[ext_resource type="Script" path="res://human_cam.gd" id="2_cam"]
+[ext_resource type="Script" path="res://inventory_hud.gd" id="3_inv"]
+
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.45
+height = 1.85
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_skin"]
+albedo_color = Color(0.96, 0.79, 0.67, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eyes_white"]
+albedo_color = Color(1, 1, 1, 1)
+roughness = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eyes_pupil"]
+albedo_color = Color(0.1, 0.08, 0.07, 1)
+roughness = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mouth"]
+albedo_color = Color(0.75, 0.48, 0.45, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hair"]
+albedo_color = Color(0.18, 0.13, 0.09, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jacket"]
+albedo_color = Color(0.18, 0.52, 0.88, 1)
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_zipper"]
+albedo_color = Color(0.95, 0.75, 0.15, 1)
+roughness = 0.3
+metallic = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_backpack"]
+albedo_color = Color(0.24, 0.32, 0.22, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_backpack_strap"]
+albedo_color = Color(0.14, 0.18, 0.14, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gloves"]
+albedo_color = Color(0.88, 0.22, 0.16, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pants"]
+albedo_color = Color(0.18, 0.22, 0.28, 1)
+roughness = 0.65
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kneepad"]
+albedo_color = Color(0.1, 0.12, 0.15, 1)
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shoes"]
+albedo_color = Color(0.95, 0.95, 0.97, 1)
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_punch_fx"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.85)
+emission_enabled = true
+emission = Color(1, 0.9, 0.4, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_torso"]
+material = SubResource("StandardMaterial3D_jacket")
+size = Vector3(0.54, 0.62, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_zipper"]
+material = SubResource("StandardMaterial3D_zipper")
+size = Vector3(0.04, 0.6, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pocket"]
+material = SubResource("StandardMaterial3D_backpack_strap")
+size = Vector3(0.14, 0.16, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_backpack_main"]
+material = SubResource("StandardMaterial3D_backpack")
+size = Vector3(0.42, 0.46, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_backpack_pouch"]
+material = SubResource("StandardMaterial3D_backpack_strap")
+size = Vector3(0.34, 0.18, 0.12)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bedroll"]
+material = SubResource("StandardMaterial3D_backpack_strap")
+top_radius = 0.08
+bottom_radius = 0.08
+height = 0.44
+
+[sub_resource type="BoxMesh" id="BoxMesh_strap"]
+material = SubResource("StandardMaterial3D_backpack_strap")
+size = Vector3(0.08, 0.58, 0.05)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_neck"]
+material = SubResource("StandardMaterial3D_skin")
+top_radius = 0.1
+bottom_radius = 0.12
+height = 0.16
+
+[sub_resource type="SphereMesh" id="SphereMesh_head"]
+material = SubResource("StandardMaterial3D_skin")
+radius = 0.2
+height = 0.4
+
+[sub_resource type="SphereMesh" id="SphereMesh_eye_white"]
+material = SubResource("StandardMaterial3D_eyes_white")
+radius = 0.038
+height = 0.076
+
+[sub_resource type="SphereMesh" id="SphereMesh_eye_pupil"]
+material = SubResource("StandardMaterial3D_eyes_pupil")
+radius = 0.02
+height = 0.04
+
+[sub_resource type="BoxMesh" id="BoxMesh_brow"]
+material = SubResource("StandardMaterial3D_hair")
+size = Vector3(0.09, 0.025, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mouth"]
+material = SubResource("StandardMaterial3D_mouth")
+size = Vector3(0.08, 0.02, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hair_top"]
+material = SubResource("StandardMaterial3D_hair")
+size = Vector3(0.43, 0.14, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hair_bangs"]
+material = SubResource("StandardMaterial3D_hair")
+size = Vector3(0.38, 0.12, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hair_back"]
+material = SubResource("StandardMaterial3D_hair")
+size = Vector3(0.38, 0.22, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hair_sides"]
+material = SubResource("StandardMaterial3D_hair")
+size = Vector3(0.44, 0.22, 0.3)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_upper_arm"]
+material = SubResource("StandardMaterial3D_jacket")
+radius = 0.08
+height = 0.32
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_forearm"]
+material = SubResource("StandardMaterial3D_jacket")
+radius = 0.075
+height = 0.3
+
+[sub_resource type="BoxMesh" id="BoxMesh_fist"]
+material = SubResource("StandardMaterial3D_gloves")
+size = Vector3(0.14, 0.14, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_punch_trail"]
+material = SubResource("StandardMaterial3D_punch_fx")
+size = Vector3(0.24, 0.14, 0.45)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_thigh"]
+material = SubResource("StandardMaterial3D_pants")
+radius = 0.1
+height = 0.36
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_calf"]
+material = SubResource("StandardMaterial3D_pants")
+radius = 0.09
+height = 0.36
+
+[sub_resource type="BoxMesh" id="BoxMesh_kneepad"]
+material = SubResource("StandardMaterial3D_kneepad")
+size = Vector3(0.16, 0.14, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_shoe"]
+material = SubResource("StandardMaterial3D_shoes")
+size = Vector3(0.18, 0.13, 0.34)
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_diamond"]
+albedo_color = Color(0.25, 0.92, 0.95, 1)
+roughness = 0.2
+metallic = 0.3
+emission_enabled = true
+emission = Color(0.1, 0.45, 0.55, 1)
+emission_energy_multiplier = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gold"]
+albedo_color = Color(0.96, 0.78, 0.16, 1)
+roughness = 0.25
+metallic = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood_handle"]
+albedo_color = Color(0.42, 0.26, 0.14, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_held_block"]
+albedo_color = Color(0.82, 0.48, 0.28, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_held_apple"]
+albedo_color = Color(1, 0.84, 0.15, 1)
+roughness = 0.25
+emission_enabled = true
+emission = Color(0.8, 0.6, 0.1, 1)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_held_bow"]
+albedo_color = Color(0.55, 0.35, 0.18, 1)
+roughness = 0.65
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_held_food"]
+albedo_color = Color(0.72, 0.32, 0.22, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_held_compass"]
+albedo_color = Color(0.18, 0.2, 0.24, 1)
+roughness = 0.3
+metallic = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_sword_blade"]
+material = SubResource("StandardMaterial3D_diamond")
+size = Vector3(0.08, 0.75, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sword_guard"]
+material = SubResource("StandardMaterial3D_gold")
+size = Vector3(0.22, 0.04, 0.05)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_sword_handle"]
+material = SubResource("StandardMaterial3D_wood_handle")
+top_radius = 0.025
+bottom_radius = 0.025
+height = 0.18
+
+[sub_resource type="BoxMesh" id="BoxMesh_held_block"]
+material = SubResource("StandardMaterial3D_held_block")
+size = Vector3(0.26, 0.26, 0.26)
+
+[sub_resource type="SphereMesh" id="SphereMesh_held_apple"]
+material = SubResource("StandardMaterial3D_held_apple")
+radius = 0.11
+height = 0.22
+
+[sub_resource type="BoxMesh" id="BoxMesh_held_bow"]
+material = SubResource("StandardMaterial3D_held_bow")
+size = Vector3(0.04, 0.65, 0.12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pickaxe_head"]
+material = SubResource("StandardMaterial3D_diamond")
+size = Vector3(0.38, 0.08, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_held_food"]
+material = SubResource("StandardMaterial3D_held_food")
+size = Vector3(0.18, 0.08, 0.26)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_compass"]
+material = SubResource("StandardMaterial3D_held_compass")
+top_radius = 0.12
+bottom_radius = 0.12
+height = 0.04
+
+[node name="Human" type="CharacterBody3D"]
+script = ExtResource("1_human")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.925, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Torso" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+mesh = SubResource("BoxMesh_torso")
+
+[node name="Zipper" type="MeshInstance3D" parent="Model/Torso"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.145)
+mesh = SubResource("BoxMesh_zipper")
+
+[node name="PocketLeft" type="MeshInstance3D" parent="Model/Torso"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, -0.1, -0.145)
+mesh = SubResource("BoxMesh_pocket")
+
+[node name="PocketRight" type="MeshInstance3D" parent="Model/Torso"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, -0.1, -0.145)
+mesh = SubResource("BoxMesh_pocket")
+
+[node name="StrapLeft" type="MeshInstance3D" parent="Model/Torso"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.05, 0)
+mesh = SubResource("BoxMesh_strap")
+
+[node name="StrapRight" type="MeshInstance3D" parent="Model/Torso"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.05, 0)
+mesh = SubResource("BoxMesh_strap")
+
+[node name="Backpack" type="MeshInstance3D" parent="Model/Torso"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0.22)
+mesh = SubResource("BoxMesh_backpack_main")
+
+[node name="BackpackPouch" type="MeshInstance3D" parent="Model/Torso/Backpack"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, 0.12)
+mesh = SubResource("BoxMesh_backpack_pouch")
+
+[node name="Bedroll" type="MeshInstance3D" parent="Model/Torso/Backpack"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, -0.26, 0.04)
+mesh = SubResource("CylinderMesh_bedroll")
+
+[node name="HeadPivot" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.38, 0)
+
+[node name="Neck" type="MeshInstance3D" parent="Model/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+mesh = SubResource("CylinderMesh_neck")
+
+[node name="Head" type="MeshInstance3D" parent="Model/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+mesh = SubResource("SphereMesh_head")
+
+[node name="EyeLeft" type="MeshInstance3D" parent="Model/HeadPivot/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.075, 0.03, -0.185)
+mesh = SubResource("SphereMesh_eye_white")
+
+[node name="PupilLeft" type="MeshInstance3D" parent="Model/HeadPivot/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.075, 0.03, -0.21)
+mesh = SubResource("SphereMesh_eye_pupil")
+
+[node name="EyeRight" type="MeshInstance3D" parent="Model/HeadPivot/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.075, 0.03, -0.185)
+mesh = SubResource("SphereMesh_eye_white")
+
+[node name="PupilRight" type="MeshInstance3D" parent="Model/HeadPivot/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.075, 0.03, -0.21)
+mesh = SubResource("SphereMesh_eye_pupil")
+
+[node name="BrowLeft" type="MeshInstance3D" parent="Model/HeadPivot/Head"]
+transform = Transform3D(0.984808, -0.173648, 0, 0.173648, 0.984808, 0, 0, 0, 1, -0.075, 0.08, -0.185)
+mesh = SubResource("BoxMesh_brow")
+
+[node name="BrowRight" type="MeshInstance3D" parent="Model/HeadPivot/Head"]
+transform = Transform3D(0.984808, 0.173648, 0, -0.173648, 0.984808, 0, 0, 0, 1, 0.075, 0.08, -0.185)
+mesh = SubResource("BoxMesh_brow")
+
+[node name="Mouth" type="MeshInstance3D" parent="Model/HeadPivot/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, -0.19)
+mesh = SubResource("BoxMesh_mouth")
+
+[node name="HairTop" type="MeshInstance3D" parent="Model/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+mesh = SubResource("BoxMesh_hair_top")
+
+[node name="HairBangs" type="MeshInstance3D" parent="Model/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.965926, -0.258819, 0, 0.258819, 0.965926, 0, 0.36, -0.17)
+mesh = SubResource("BoxMesh_hair_bangs")
+
+[node name="HairBack" type="MeshInstance3D" parent="Model/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0.14)
+mesh = SubResource("BoxMesh_hair_back")
+
+[node name="HairSides" type="MeshInstance3D" parent="Model/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0.02)
+mesh = SubResource("BoxMesh_hair_sides")
+
+[node name="LeftArmPivot" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 1.32, 0)
+
+[node name="LeftUpperArm" type="MeshInstance3D" parent="Model/LeftArmPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, 0)
+mesh = SubResource("CapsuleMesh_upper_arm")
+
+[node name="LeftForearmPivot" type="Node3D" parent="Model/LeftArmPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32, 0)
+
+[node name="LeftForearm" type="MeshInstance3D" parent="Model/LeftArmPivot/LeftForearmPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
+mesh = SubResource("CapsuleMesh_forearm")
+
+[node name="LeftHand" type="MeshInstance3D" parent="Model/LeftArmPivot/LeftForearmPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32, 0)
+mesh = SubResource("BoxMesh_fist")
+
+[node name="LeftPunchFX" type="MeshInstance3D" parent="Model/LeftArmPivot/LeftForearmPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32, -0.28)
+visible = false
+mesh = SubResource("BoxMesh_punch_trail")
+
+[node name="RightArmPivot" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 1.32, 0)
+
+[node name="RightUpperArm" type="MeshInstance3D" parent="Model/RightArmPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, 0)
+mesh = SubResource("CapsuleMesh_upper_arm")
+
+[node name="RightForearmPivot" type="Node3D" parent="Model/RightArmPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32, 0)
+
+[node name="RightForearm" type="MeshInstance3D" parent="Model/RightArmPivot/RightForearmPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
+mesh = SubResource("CapsuleMesh_forearm")
+
+[node name="RightHand" type="MeshInstance3D" parent="Model/RightArmPivot/RightForearmPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32, 0)
+mesh = SubResource("BoxMesh_fist")
+
+[node name="ItemHolder" type="Node3D" parent="Model/RightArmPivot/RightForearmPivot/RightHand"]
+
+[node name="HeldSword" type="Node3D" parent="Model/RightArmPivot/RightForearmPivot/RightHand/ItemHolder"]
+transform = Transform3D(1, 0, 0, 0, 0.5, -0.866025, 0, 0.866025, 0.5, 0, 0.05, -0.32)
+visible = false
+
+[node name="Blade" type="MeshInstance3D" parent="Model/RightArmPivot/RightForearmPivot/RightHand/ItemHolder/HeldSword"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0)
+mesh = SubResource("BoxMesh_sword_blade")
+
+[node name="Guard" type="MeshInstance3D" parent="Model/RightArmPivot/RightForearmPivot/RightHand/ItemHolder/HeldSword"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("BoxMesh_sword_guard")
+
+[node name="Handle" type="MeshInstance3D" parent="Model/RightArmPivot/RightForearmPivot/RightHand/ItemHolder/HeldSword"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.09, 0)
+mesh = SubResource("CylinderMesh_sword_handle")
+
+[node name="HeldBlock" type="MeshInstance3D" parent="Model/RightArmPivot/RightForearmPivot/RightHand/ItemHolder"]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, 0.05, 0.05, -0.15)
+visible = false
+mesh = SubResource("BoxMesh_held_block")
+
+[node name="HeldApple" type="MeshInstance3D" parent="Model/RightArmPivot/RightForearmPivot/RightHand/ItemHolder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, -0.12)
+visible = false
+mesh = SubResource("SphereMesh_held_apple")
+
+[node name="HeldBow" type="MeshInstance3D" parent="Model/RightArmPivot/RightForearmPivot/RightHand/ItemHolder"]
+transform = Transform3D(1, 0, 0, 0, 0.866025, -0.5, 0, 0.5, 0.866025, 0, 0.05, -0.18)
+visible = false
+mesh = SubResource("BoxMesh_held_bow")
+
+[node name="HeldPickaxe" type="Node3D" parent="Model/RightArmPivot/RightForearmPivot/RightHand/ItemHolder"]
+transform = Transform3D(1, 0, 0, 0, 0.5, -0.866025, 0, 0.866025, 0.5, 0, 0.05, -0.32)
+visible = false
+
+[node name="PickHandle" type="MeshInstance3D" parent="Model/RightArmPivot/RightForearmPivot/RightHand/ItemHolder/HeldPickaxe"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+mesh = SubResource("CylinderMesh_sword_handle")
+
+[node name="PickHead" type="MeshInstance3D" parent="Model/RightArmPivot/RightForearmPivot/RightHand/ItemHolder/HeldPickaxe"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 0)
+mesh = SubResource("BoxMesh_pickaxe_head")
+
+[node name="HeldFood" type="MeshInstance3D" parent="Model/RightArmPivot/RightForearmPivot/RightHand/ItemHolder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -0.14)
+visible = false
+mesh = SubResource("BoxMesh_held_food")
+
+[node name="HeldCompass" type="MeshInstance3D" parent="Model/RightArmPivot/RightForearmPivot/RightHand/ItemHolder"]
+transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 0.06, -0.12)
+visible = false
+mesh = SubResource("CylinderMesh_compass")
+
+
+[node name="RightPunchFX" type="MeshInstance3D" parent="Model/RightArmPivot/RightForearmPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.32, -0.28)
+visible = false
+mesh = SubResource("BoxMesh_punch_trail")
+
+[node name="LeftLegPivot" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 0.76, 0)
+
+[node name="LeftThigh" type="MeshInstance3D" parent="Model/LeftLegPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, 0)
+mesh = SubResource("CapsuleMesh_thigh")
+
+[node name="LeftKneePivot" type="Node3D" parent="Model/LeftLegPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36, 0)
+
+[node name="LeftCalf" type="MeshInstance3D" parent="Model/LeftLegPivot/LeftKneePivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, 0)
+mesh = SubResource("CapsuleMesh_calf")
+
+[node name="LeftKneePad" type="MeshInstance3D" parent="Model/LeftLegPivot/LeftKneePivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, -0.1)
+mesh = SubResource("BoxMesh_kneepad")
+
+[node name="LeftShoe" type="MeshInstance3D" parent="Model/LeftLegPivot/LeftKneePivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.38, -0.08)
+mesh = SubResource("BoxMesh_shoe")
+
+[node name="RightLegPivot" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, 0.76, 0)
+
+[node name="RightThigh" type="MeshInstance3D" parent="Model/RightLegPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, 0)
+mesh = SubResource("CapsuleMesh_thigh")
+
+[node name="RightKneePivot" type="Node3D" parent="Model/RightLegPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.36, 0)
+
+[node name="RightCalf" type="MeshInstance3D" parent="Model/RightLegPivot/RightKneePivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, 0)
+mesh = SubResource("CapsuleMesh_calf")
+
+[node name="RightKneePad" type="MeshInstance3D" parent="Model/RightLegPivot/RightKneePivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, -0.1)
+mesh = SubResource("BoxMesh_kneepad")
+
+[node name="RightShoe" type="MeshInstance3D" parent="Model/RightLegPivot/RightKneePivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.38, -0.08)
+mesh = SubResource("BoxMesh_shoe")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.984808, 0.173648, 0, -0.173648, 0.984808, 0, 1.45, 0)
+spring_length = 3.2
+margin = 0.2
+script = ExtResource("2_cam")
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 0.1, 0)
+current = true
+fov = 75.0
+
+[node name="InventoryHUD" type="CanvasLayer" parent="."]
+script = ExtResource("3_inv")
